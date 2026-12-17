@@ -44,8 +44,10 @@ use AltDesign\AltCommerceStatamic\Tags\Price;
 use AltDesign\AltCommerceStatamic\Tags\Stock;
 use AltDesign\AltCommerceStatamic\Transformers\BaseOrderTransformer;
 use AltDesign\AltCommerceStatamic\Widgets\LowStock;
+use AltDesign\AltCommerceStatamic\Widgets\RecentOrders;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Statamic\CP\Navigation\Nav as Navigation;
 use Statamic\Facades\Collection;
 use Statamic\Facades\CP\Nav;
 use Statamic\Facades\Permission;
@@ -76,6 +78,7 @@ class ServiceProvider extends AddonServiceProvider
 
     protected $widgets = [
         LowStock::class,
+        RecentOrders::class,
     ];
 
     protected $vite = [
@@ -187,20 +190,7 @@ class ServiceProvider extends AddonServiceProvider
             Permission::register('view alt-commerce')->label('Manage Alt Commerce');
         });
 
-        Nav::extend(function ($nav) {
-            $nav->content('Alt Commerce')
-                ->section('Settings')
-                ->route('alt-commerce.settings.index')
-                ->can('view alt-commerce')
-                ->icon('<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#9c9c9c"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M21 10L15 4M21 10H3M21 10L19.6431 16.7845C19.2692 18.6542 17.6275 20 15.7208 20H8.27922C6.37249 20 4.73083 18.6542 4.35689 16.7845L3 10M3 10L9 4" stroke="#8f8f8f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>');
-
-            $nav->content('Reports')
-                ->section('Alt Commerce')
-                ->route('alt-commerce::reports.index')
-                ->can('view alt-commerce')
-                ->icon('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="512" height="512" x="0" y="0" viewBox="0 0 36 36" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M4 33.99h2.5c1.103 0 2-.898 2-2v-3.46c0-1.103-.897-2-2-2H4c-1.103 0-2 .897-2 2v3.46c0 1.102.897 2 2 2zm0-5.46h2.5l.002 3.46H4zM12.5 33.99H15c1.103 0 2-.898 2-2v-12.4c0-1.102-.897-2-2-2h-2.5c-1.103 0-2 .898-2 2v12.4c0 1.102.897 2 2 2zm0-14.4H15l.002 12.4H12.5zM21 21.07c-1.103 0-2 .897-2 2v8.92c0 1.102.897 2 2 2h2.5c1.103 0 2-.898 2-2v-8.92c0-1.103-.897-2-2-2zm0 10.92v-8.92h2.5l.002 8.92zM34 31.99V12.57c0-1.103-.897-2-2-2h-2.5c-1.103 0-2 .897-2 2v19.42c0 1.102.897 2 2 2H32c1.103 0 2-.898 2-2zm-4.5-19.42H32l.002 19.42H29.5zM5.947 16.737l7.546-7.546a1.003 1.003 0 0 1 1.134-.197l5.956 2.801a3 3 0 0 0 3.398-.592l7.487-7.486a1 1 0 1 0-1.414-1.414L22.567 9.79a1 1 0 0 1-1.132.197l-5.956-2.803a3.012 3.012 0 0 0-3.4.594l-7.546 7.546a1 1 0 1 0 1.414 1.414z" fill="#7d7d7d" opacity="0.9490196078431372" data-original="#000000"/></g></svg>');
-
-        });
+        Nav::extend($this->addToMenu(...));
 
         AddOrderNote::register();
         DeleteOrderNote::register();
@@ -209,6 +199,40 @@ class ServiceProvider extends AddonServiceProvider
         AdjustStockAction::register();
 
         Statamic::afterInstalled(fn () => $this->publishCollections());
+    }
+
+    public function addToMenu(Navigation $nav): void
+    {
+        $this->addCollectionToMenu($nav, 'Orders', 'orders', 'shopping-cart');
+        $this->addCollectionToMenu($nav, 'Products', 'products', 'package-box-crate');
+        $this->addCollectionToMenu($nav, 'Coupons', 'coupon_codes', 'shopping-store-discount-percent');
+
+        $nav->create('Reports')
+            ->section('Alt Commerce')
+            ->route('alt-commerce::reports.index')
+            ->can('view alt-commerce')
+            ->icon('money-graph-bar-increase');
+
+        $nav->create('Settings')
+            ->section('Alt Commerce')
+            ->route('alt-commerce.settings.index')
+            ->can('view alt-commerce')
+            ->icon('cog');
+    }
+
+    protected function addCollectionToMenu(Navigation $nav, string $title, string $handle, string $icon): void
+    {
+        $collection = Collection::findByHandle($handle);
+
+        if (! $collection) {
+            return;
+        }
+
+        $nav->create($title)
+            ->section('Alt Commerce')
+            ->url($collection->showUrl())
+            ->can('view', $collection)
+            ->icon($icon);
     }
 
     /**

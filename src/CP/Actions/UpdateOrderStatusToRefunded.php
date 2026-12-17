@@ -22,18 +22,18 @@ class UpdateOrderStatusToRefunded extends OrderAction
 
     public function warningText()
     {
-        return 'This cannot be reversed';
+        return 'This changes the status only and does not send any money back. Make the refund with your payment provider. The status cannot be changed again afterwards.';
     }
 
     public static function title()
     {
-        return 'Set to Refunded';
+        return 'Mark as refunded';
     }
 
     protected function runOnOrder(StatamicOrder $order, $values): void
     {
         $order->status = OrderStatus::REFUNDED;
-        $log = $order->addLog(empty($values['refund_note']) ? 'Order refunded': 'Order refunded: '.$values['refund_note']);
+        $log = $order->addLog(empty($values['refund_note']) ? 'Order marked as refunded' : 'Order marked as refunded: '.$values['refund_note']);
 
         $this->callbackData['actions'][] = [
             'type' => 'status-updated',
@@ -53,7 +53,7 @@ class UpdateOrderStatusToRefunded extends OrderAction
     protected function result(): array
     {
         return [
-            'message' => 'Order has been set to Refunded'
+            'message' => 'Order marked as refunded'
         ];
     }
 

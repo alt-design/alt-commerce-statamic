@@ -2,6 +2,8 @@
 
 namespace AltDesign\AltCommerceStatamic\Fieldtypes;
 
+use NumberFormatter;
+use Statamic\Contracts\Entries\Entry;
 use Statamic\Query\Scopes\Filters\Fields\Integer as IntegerFilter;
 
 class Money extends BaseFieldType
@@ -24,7 +26,14 @@ class Money extends BaseFieldType
 
     public function preProcessIndex($data)
     {
-        return number_format($data / 100, 2);
+        $entry = $this->field?->parent();
+        $currency = $entry instanceof Entry ? $entry->get('currency') : null;
+
+        if (! $currency) {
+            return number_format($data / 100, 2);
+        }
+
+        return (new NumberFormatter('en_GB', NumberFormatter::CURRENCY))->formatCurrency($data / 100, $currency);
     }
 
     public function process($data)
@@ -34,7 +43,7 @@ class Money extends BaseFieldType
         }
 
         // todo pull locale from statamic settings
-        $fmt = new \NumberFormatter('en_GB', \NumberFormatter::DECIMAL);
+        $fmt = new NumberFormatter('en_GB', NumberFormatter::DECIMAL);
         $data = $fmt->parse($data);
         return (int) round($data * 100);
     }

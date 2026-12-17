@@ -43,7 +43,7 @@ This adds the products, orders and coupon collections. Any your site already has
 
 ## Basic usage
 
-1. Go to **Settings > Alt Commerce**, choose your supported and default currency and your country, and add a tax rule if you charge tax.
+1. Go to **Alt Commerce > Settings**, choose your supported and default currency and your country, and add a tax rule if you charge tax.
 2. Go to **Collections > Products** and add a product with a price. Prices do not include tax, so choose its **Tax Rate** if it is taxed.
 3. Go to **Collections > Orders** and create an order to try it out.
 
@@ -62,7 +62,7 @@ If your queue connection is not `sync`, you also need [a queue worker](#order-pi
 
 ## Settings
 
-Go to **Settings > Alt Commerce**. They are saved in `content/alt-commerce/settings.yaml`.
+Go to **Alt Commerce > Settings**. They are saved in `content/alt-commerce/settings.yaml`.
 
 | Setting | Default | What it is for |
 | --- | --- | --- |
@@ -101,7 +101,21 @@ php artisan alt-commerce:stock my-product 50 --set --reason="Stock take"
 
 The first adds 50. The second sets the level to 50.
 
-The `low_stock` widget lists tracked products with 5 or fewer left. Add it to `widgets` in `config/statamic/cp.php`.
+## Dashboard widgets
+
+| Widget | Shows |
+| --- | --- |
+| `recent_orders` | The latest orders, without drafts. Only for users with the Manage Alt Commerce permission |
+| `low_stock` | Tracked products with 5 or fewer left |
+
+Add them to `widgets` in `config/statamic/cp.php`:
+
+``` php
+'widgets' => [
+    ['type' => 'recent_orders', 'width' => 50, 'limit' => 5],
+    ['type' => 'low_stock', 'width' => 50],
+],
+```
 
 ## Building a checkout
 

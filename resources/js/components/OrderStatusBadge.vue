@@ -36,7 +36,7 @@ export default {
         <span class="order-status-badge-dot"></span>
         {{ label }}
     </span>
-    <span v-else>&mdash;</span>
+    <span v-else>No status</span>
 </template>
 
 <style scoped>

@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/). Before 1.0, a minor version can include breaking changes.
 
+## [Unreleased]
+
+### Added
+
+- A `recent_orders` dashboard widget.
+- The stock history shows the date of each movement. Users with the Manage Alt Commerce permission also see which order it came from.
+
+### Changed
+
+- Orders, products, coupons, reports and settings are together under Alt Commerce in the control panel menu. Settings was under Settings > Alt Commerce. If you have customised the menu, check it after updating.
+- The order screen shows the order status as a coloured badge, as the orders list does.
+- Totals in the orders list show their currency.
+- "Set to Refunded" is now "Mark as refunded", and says that it does not send any money back.
+- The low stock widget uses the standard Statamic widget style.
+
 ## [0.3.1] - 2026-12-17
 
 ### Changed

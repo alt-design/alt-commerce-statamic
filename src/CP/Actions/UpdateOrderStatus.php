@@ -72,7 +72,7 @@ class UpdateOrderStatus extends OrderAction
 
     protected function visibleToOrder(StatamicOrder $order): bool
     {
-        // Drafts haven't been placed; refunded is terminal (owned by Set to Refunded).
+        // Drafts haven't been placed; refunded is terminal (owned by Mark as refunded).
         return ! in_array($order->status, [OrderStatus::DRAFT, OrderStatus::REFUNDED], true);
     }
 }
