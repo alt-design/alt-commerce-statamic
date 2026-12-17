@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
-- A shorter README, with the full guide in DOCUMENTATION.md. The guide now covers settings, tax, coupons, delivery charges, how payments are checked and all the customer data that is stored.
+- A reorganised README, which now also covers settings, tax, coupons, delivery charges, how payments are checked and all the customer data that is stored.
 - The README says what Alt Commerce does not do, and what to expect from versions before 1.0.
 - On new installs the orders list shows the order status, customer, date and total. An existing site keeps its own orders blueprint: set `listable: true` on those fields to match.
 - The order, settings and reports screens use the standard Statamic page heading.
