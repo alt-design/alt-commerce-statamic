@@ -6,11 +6,22 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
-- A shorter README, with the full guide in DOCUMENTATION.md. The guide now covers settings, tax, coupons and all the customer data that is stored.
+- A shorter README, with the full guide in DOCUMENTATION.md. The guide now covers settings, tax, coupons, delivery charges, how payments are checked and all the customer data that is stored.
+- The README says what Alt Commerce does not do, and what to expect from versions before 1.0.
+- On new installs the orders list shows the order status, customer, date and total. An existing site keeps its own orders blueprint: set `listable: true` on those fields to match.
+- The order, settings and reports screens use the standard Statamic page heading.
+
+### Removed
+
+- Unfinished order, customer and product pages at `alt-commerce/orders`, `alt-commerce/customers` and `alt-commerce/products` in the control panel. Nothing linked to them. Use the collections.
 
 ### Fixed
 
 - The documentation said amounts are in the smallest unit of the currency. They are in hundredths.
+- The example checkout told a customer who sent the form again after paying that their payment was not taken, and left an empty draft order. If you copied it, add the `Basket::isEmpty()` check to `pay()`.
+- The order screen left the delivery charge unchanged when the items were edited, although the total included it.
+- Creating an order in the control panel went to a page that does not exist when the control panel is not at `/cp`.
+- The report dates and the stock adjustment fields had no name for screen readers.
 
 ## [0.3.0] - 2026-11-25
 

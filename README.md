@@ -2,7 +2,7 @@
 
 > Sell products from a Statamic site: baskets, coupons, tax, stock, orders and Stripe payments.
 
-Alt Commerce adds products and orders to the control panel, and gives your own templates and controllers what they need for a basket and checkout. It does not add a storefront.
+Alt Commerce adds products and orders to the control panel, and gives your own templates and controllers what they need for a basket and checkout. It is for developers building their own shop front: there are no ready-made shop, basket or checkout pages.
 
 ## Features
 
@@ -12,6 +12,14 @@ Alt Commerce adds products and orders to the control panel, and gives your own t
 - Card payments with Stripe, authorised first and charged once the order exists
 - Order pipelines for the work that follows a sale
 - A CSV export of the items sold
+
+## What it does not do
+
+- **Shop pages.** You build the product, basket and checkout pages. The documentation has [an example to copy](DOCUMENTATION.md#building-a-checkout).
+- **Delivery rates.** There are no delivery settings in the control panel. An order has a delivery address and a delivery charge, and [a few lines of code](DOCUMENTATION.md#delivery-charges) add your charge to the basket.
+- **Refunds.** Marking an order as refunded changes its status only. Make the refund in Stripe.
+- **Other gateways.** Stripe is the only gateway it is set up for.
+- **Emails.** None are sent. Add your own to the [order pipeline](DOCUMENTATION.md#order-pipeline).
 
 ## Requirements
 
@@ -69,6 +77,10 @@ Nothing is sent to Alt Design. Payments go to Stripe. [DOCUMENTATION.md](DOCUMEN
 ## Documentation
 
 [DOCUMENTATION.md](DOCUMENTATION.md) covers the settings, tax, stock, the checkout, customers, tags, configuration and the order pipeline. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Versions
+
+Alt Commerce is used on live shops, and is not at 1.0 yet. Until then a minor version, such as 0.4, can include breaking changes. Composer's `^0.3` stays on 0.3, and the changelog has upgrade notes for each version that needs them.
 
 ## Testing
 

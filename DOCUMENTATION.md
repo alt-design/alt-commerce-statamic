@@ -153,6 +153,10 @@ class CheckoutController
             'postcode' => ['required', 'string'],
         ]);
 
+        if (Basket::isEmpty()) {
+            return redirect('/account');
+        }
+
         try {
             $order = Basket::context('default')->createOrder(
                 customer: $customers->find(auth()->id()),
@@ -182,6 +186,8 @@ class CheckoutController
     }
 }
 ```
+
+The basket is empty once an order is placed, so a form sent again after that goes to the customer's orders. Without the `isEmpty()` check it would start a new order with nothing in it.
 
 `PaymentOutcomeUnknownException` means it is not known whether the payment was taken. `OrderAlreadyPlacedException` means the order has been placed, paid or is being checked. Do not offer another payment for either. Check the payment in Stripe first.
 
@@ -272,6 +278,52 @@ try {
 }
 ```
 
+## Delivery charges
+
+There are no delivery rates in the control panel. To charge for delivery, add a step to the basket calculation. This one charges £5.00 an order, taxed like the first product in the basket:
+
+``` php
+namespace App\Commerce;
+
+use AltDesign\AltCommerce\Commerce\Basket\Basket;
+use AltDesign\AltCommerce\Commerce\Basket\DeliveryItem;
+
+class AddDeliveryCharge
+{
+    public function handle(Basket $basket): void
+    {
+        $basket->deliveryItems = [];
+
+        if ($basket->lineItems === []) {
+            return;
+        }
+
+        $basket->deliveryItems[] = new DeliveryItem(
+            name: 'Delivery',
+            amount: 500,
+            taxRules: collect($basket->lineItems)->first()->taxRules,
+        );
+    }
+}
+```
+
+Register it in the `boot` method of `app/Providers/AppServiceProvider.php`:
+
+``` php
+use AltDesign\AltCommerce\Commerce\Pipeline\RecalculateBasketPipeline;
+use App\Commerce\AddDeliveryCharge;
+
+RecalculateBasketPipeline::register(new AddDeliveryCharge);
+```
+
+- The step runs every time the basket changes, so clear `deliveryItems` first, as above.
+- It runs before line totals are worked out. To base the charge on what is being spent, add up each item's `amount` times its `quantity`.
+- `amount` does not include tax. Leave `taxRules` out for delivery with no tax.
+- `Basket::deliveryTotal()` gives the charge, and it is included in `Basket::total()` and in the payment.
+- It also runs for orders saved in the control panel, where there is no visitor's session to read a choice from.
+
+To save a delivery address with the order, pass `shippingAddress` to `createOrder()`, in the same way as `billingAddress`.
+
 ## Customers
 
 With Statamic users there is nothing to set up. With Eloquent users, set `auth.providers.users.model`, then add the contract and the trait to your model:
@@ -315,6 +367,24 @@ php artisan queue:work --queue=process-order,complete-order,default
 ```
 
 Add your own tasks, such as emails, to a stage in the published configuration.
+
+## How payments are checked
+
+Alt Commerce does not use webhooks. It asks Stripe about the payment directly, from your server, so nothing sent by the browser decides whether an order is paid.
+
+1. The payment is created with the basket's total and currency. The customer's card is authorised, not charged.
+2. When the order is placed, the payment is fetched from Stripe. It is refused if its amount or currency does not match the order, or if it has already been charged.
+3. The attempt is saved on the order, then Stripe is asked to charge the card.
+4. The order records what Stripe answers.
+
+| If | Then |
+| --- | --- |
+| The card is declined | Nothing is charged and the customer can try again |
+| The form is sent again while the first is being dealt with | It is refused with `OrderAlreadyPlacedException`, and the card is not charged again |
+| The form is sent again after the order is placed | The basket is empty, so there is nothing to pay for |
+| Stripe does not answer | The payment is fetched again to see whether it was charged. If that fails too, `PaymentOutcomeUnknownException` is thrown and the order cannot be paid again. Check the payment in Stripe |
+
+Changes made later in Stripe, such as a refund or a dispute, do not update the order. Deal with those in Stripe, then change the order's status.
 
 ## Where data is kept
 
