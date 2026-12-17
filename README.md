@@ -489,7 +489,7 @@ Nothing is sent to Alt Design.
 
 ## Versions
 
-Alt Commerce is used on live shops, and is not at 1.0 yet. Until then a minor version, such as 0.4, can include breaking changes. Composer's `^0.3` stays on 0.3, and the changelog has upgrade notes for each version that needs them. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Alt Commerce is used on live shops, and is not at 1.0 yet. Until then a minor version, such as 0.5, can include breaking changes. Composer's `^0.4` stays on 0.4, and the changelog has upgrade notes for each version that needs them. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Testing
 
