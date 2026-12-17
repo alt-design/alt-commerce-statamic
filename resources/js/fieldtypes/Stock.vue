@@ -1,5 +1,5 @@
 <script>
-import { FieldtypeMixin as Fieldtype } from '@statamic/cms';
+import { DateFormatter, FieldtypeMixin as Fieldtype } from '@statamic/cms';
 import { Input, Select, Button, Field } from '@statamic/cms/ui';
 
 export default {
@@ -46,6 +46,10 @@ export default {
         this.$dirty.remove(this.dirtyKey);
     },
     methods: {
+        formatDate(date) {
+            return DateFormatter.format(date, { dateStyle: 'short', timeStyle: 'short' });
+        },
+
         async apply() {
             if (!this.canApply) return;
             this.saving = true;
@@ -86,10 +90,11 @@ export default {
 <template>
     <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
         <div class="flex items-center justify-between">
-            <div class="flex items-baseline gap-2">
-                <span class="text-4xl font-bold leading-none">{{ tracked ? (level ?? 0) : '—' }}</span>
+            <div v-if="tracked" class="flex items-baseline gap-2">
+                <span class="text-4xl font-bold leading-none">{{ level ?? 0 }}</span>
                 <span class="text-sm text-gray-500">in stock</span>
             </div>
+            <span v-else class="text-sm text-gray-500">Stock is not counted</span>
             <span class="rounded-full border border-gray-200 px-3 py-1 text-xs font-medium text-gray-500 dark:border-gray-700">{{ policyLabel }}</span>
         </div>
 
@@ -127,7 +132,11 @@ export default {
                         <span :class="m.quantity < 0 ? 'font-medium text-red-500' : 'font-medium text-green-600'">
                             {{ m.quantity > 0 ? '+' : '' }}{{ m.quantity }}
                         </span>
-                        <span class="capitalize text-gray-400">{{ m.reason || '—' }}</span>
+                        <span class="text-right text-gray-600 dark:text-gray-400">
+                            <a v-if="m.order_number" :href="m.order_url" class="underline">Order {{ m.order_number }}</a>
+                            <span v-else class="capitalize">{{ m.reason || 'No reason given' }}</span>
+                            <time class="block text-xs" :datetime="m.created_at">{{ formatDate(m.created_at) }}</time>
+                        </span>
                     </li>
                 </ul>
             </div>

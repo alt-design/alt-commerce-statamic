@@ -1,19 +1,18 @@
-<div class="card p-0 overflow-hidden">
-    <div class="flex items-center justify-between p-4 border-b">
-        <h2>Low stock</h2>
-        <span class="text-2xs text-gray-600">At or below {{ $threshold }}</span>
-    </div>
+<ui-widget title="Low stock" icon="package-box-crate">
+    <template #actions>
+        <span class="text-xs text-gray-600 dark:text-gray-400">At or below {{ $threshold }}</span>
+    </template>
 
     @if ($products->isEmpty())
-        <p class="p-4 text-sm text-gray-600">Nothing is low on stock.</p>
+        <p class="p-4 text-sm text-gray-600 dark:text-gray-400">Nothing is low on stock.</p>
     @else
-        <ul>
+        <ul class="px-4 py-2">
             @foreach ($products as $product)
-                <li class="flex items-center justify-between px-4 py-3 border-b last:border-b-0">
-                    <a href="{{ $product['edit_url'] }}" class="text-blue hover:text-black">{{ $product['title'] }}</a>
-                    <span class="font-medium {{ $product['on_hand'] <= 0 ? 'text-red-500' : 'text-gray-800' }}">{{ $product['on_hand'] }}</span>
+                <li class="flex items-center justify-between py-2">
+                    <a v-pre href="{{ $product['edit_url'] }}" class="font-medium">{{ $product['title'] }}</a>
+                    <span class="font-medium {{ $product['on_hand'] <= 0 ? 'text-red-600 dark:text-red-400' : '' }}">{{ $product['on_hand'] }}</span>
                 </li>
             @endforeach
         </ul>
     @endif
-</div>
+</ui-widget>

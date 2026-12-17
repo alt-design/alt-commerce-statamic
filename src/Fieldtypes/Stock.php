@@ -45,20 +45,7 @@ class Stock extends BaseFieldType
                 ['value' => 'stocktake', 'label' => 'Stock-take correction'],
                 ['value' => 'damage', 'label' => 'Damage / loss'],
             ],
-            'movements' => $productId ? $this->recentMovements($productId) : [],
+            'movements' => $productId ? StockMovement::recentFor($productId) : [],
         ];
-    }
-
-    /**
-     * @return array<int, array<string, mixed>>
-     */
-    protected function recentMovements(string $productId): array
-    {
-        return StockMovement::query()
-            ->where('product_id', $productId)
-            ->latest()
-            ->limit(5)
-            ->get(['quantity', 'reason', 'note', 'created_at'])
-            ->toArray();
     }
 }

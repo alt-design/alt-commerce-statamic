@@ -11,8 +11,7 @@ const props = defineProps({
 const formatted = ref()
 const recalculate = () => {
     formatted.value = new Intl.NumberFormat(props.locale, {
-        style: 'currency',
-        currency: props.currency,
+        ...(props.currency ? { style: 'currency', currency: props.currency } : { minimumFractionDigits: 2 }),
     }).format(props.amount / 100)
 }
 watch(() => props.currency, recalculate)

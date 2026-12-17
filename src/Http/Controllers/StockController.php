@@ -39,12 +39,7 @@ class StockController
     {
         return [
             'level' => $stock->available($productId),
-            'movements' => StockMovement::query()
-                ->where('product_id', $productId)
-                ->latest()
-                ->limit(5)
-                ->get(['quantity', 'reason', 'note', 'created_at'])
-                ->toArray(),
+            'movements' => StockMovement::recentFor($productId),
         ];
     }
 }
