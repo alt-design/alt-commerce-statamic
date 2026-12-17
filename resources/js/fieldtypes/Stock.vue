@@ -1,10 +1,10 @@
 <script>
 import { FieldtypeMixin as Fieldtype } from '@statamic/cms';
-import { Input, Select, Button } from '@statamic/cms/ui';
+import { Input, Select, Button, Field } from '@statamic/cms/ui';
 
 export default {
     mixins: [Fieldtype],
-    components: { Input, Select, Button },
+    components: { Input, Select, Button, Field },
     data() {
         return {
             level: this.meta.level,
@@ -103,8 +103,7 @@ export default {
             </p>
 
             <div class="mt-5 flex flex-wrap items-end gap-4">
-                <div class="w-32">
-                    <label class="mb-1.5 block text-xs font-medium text-gray-600 dark:text-gray-400">Adjustment</label>
+                <Field label="Adjustment" class="w-32">
                     <Input
                         type="number"
                         placeholder="e.g. 50"
@@ -112,11 +111,10 @@ export default {
                         @update:model-value="quantity = $event"
                         @keydown.enter.prevent="apply"
                     />
-                </div>
-                <div class="w-72">
-                    <label class="mb-1.5 block text-xs font-medium text-gray-600 dark:text-gray-400">Reason</label>
+                </Field>
+                <Field label="Reason" class="w-72">
                     <Select :options="reasonOptions" v-model="reason" />
-                </div>
+                </Field>
                 <Button variant="primary" :loading="saving" :disabled="!canApply" @click="apply">Apply</Button>
             </div>
 

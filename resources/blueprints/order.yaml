@@ -26,6 +26,7 @@ tabs:
             field:
               type: order_status
               display: 'Order status'
+              listable: true
               width: 50
               visibility: read_only
           -
@@ -61,6 +62,7 @@ tabs:
             field:
               type: date
               display: Date
+              listable: true
               width: 50
               validate:
                 - required
@@ -71,6 +73,7 @@ tabs:
             field:
               type: text
               display: 'Customer name'
+              listable: true
               width: 50
           -
             handle: customer_email
@@ -348,6 +351,7 @@ tabs:
             field:
               type: money
               display: Total
+              listable: true
               width: 25
               visibility: read_only
           -

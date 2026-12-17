@@ -1,6 +1,6 @@
 <script>
 import { HasActionsMixin, ItemActions } from '@statamic/cms';
-import { PublishContainer, PublishTabs, Button, Dropdown, DropdownMenu, DropdownItem } from '@statamic/cms/ui';
+import { PublishContainer, PublishTabs, Button, Dropdown, DropdownMenu, DropdownItem, Header } from '@statamic/cms/ui';
 import OrderNotes from "./OrderNotes.vue";
 import OrderTransactions from "./OrderTransactions.vue";
 
@@ -13,6 +13,7 @@ export default {
         Dropdown,
         DropdownMenu,
         DropdownItem,
+        Header,
         ItemActions,
         OrderTransactions,
         OrderNotes,
@@ -39,7 +40,7 @@ export default {
             saveUrl: null,
             saveMethod: null,
             gatewayUrls: null,
-            itemActions: null,
+            itemActions: [],
             itemActionUrl: null,
             errors: {},
 
@@ -67,7 +68,7 @@ export default {
                 this.$refs.container?.clearDirtyState()
 
                 if (this.isCreating) {
-                    window.location.href = '/cp/collections/orders/entries/' + data.id
+                    window.location.href = this.cp_url(`collections/orders/entries/${data.id}`)
                 }
 
             } catch (error) {
@@ -123,6 +124,7 @@ export default {
                 this.valuesMutable.sub_total = data.subTotal
                 this.valuesMutable.tax_total = data.taxTotal
                 this.valuesMutable.discount_total = data.discountTotal
+                this.valuesMutable.delivery_total = data.deliveryTotal
                 this.valuesMutable.total = data.total
 
 
@@ -150,6 +152,7 @@ export default {
                 this.valuesMutable.total = null
                 this.valuesMutable.tax_total = null
                 this.valuesMutable.discount_total = null
+                this.valuesMutable.delivery_total = null
             }
         },
 
@@ -384,13 +387,9 @@ export default {
         :errors="errors"
     >
         <div>
-            <div class="flex items-center mb-6">
-                <h1 class="flex-1">
-                    <template v-if="!isCreating">Edit Order {{ values.order_number }}</template>
-                    <template v-else>Create order</template>
-                </h1>
+            <Header :title="isCreating ? 'Create order' : `Edit order ${values.order_number}`">
                 <ItemActions
-                    v-if="itemActions"
+                    v-if="itemActions.length"
                     :url="itemActionUrl"
                     :actions="itemActions"
                     :item="id"
@@ -412,11 +411,9 @@ export default {
                         </DropdownMenu>
                     </Dropdown>
                 </ItemActions>
-                <div class="flex gap-x-1">
-                    <slot name="action-buttons-prefix" :data="$data"/>
-                    <Button variant="primary" @click="submit">Save</Button>
-                </div>
-            </div>
+                <slot name="action-buttons-prefix" :data="$data"/>
+                <Button variant="primary" @click="submit">Save</Button>
+            </Header>
 
             <PublishTabs />
 
@@ -430,13 +427,3 @@ export default {
     </PublishContainer>
 
 </template>
-<style scoped>
-td {
-    padding: 0.5rem;
-    font-size: 1.125rem;
-}
-td:last-child {
-    font-weight: 700;
-    padding-left: 2rem;
-}
-</style>

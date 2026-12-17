@@ -6,12 +6,12 @@
     "isEntry": true
   },
   "resources/js/addon.js": {
-    "file": "assets/addon-CfBzrn9K.js",
+    "file": "assets/addon-CP2ORJhF.js",
     "name": "addon",
     "src": "resources/js/addon.js",
     "isEntry": true,
     "css": [
-      "assets/addon-DCwsUJWW.css"
+      "assets/addon-DeyRVxn6.css"
     ]
   }
 }
