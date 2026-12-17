@@ -40,11 +40,6 @@ class OrderController
         $this->collection = Collection::find('orders');
     }
 
-    public function index()
-    {
-        return view('alt-commerce::order-index');
-    }
-
     public function create()
     {
         return view('alt-commerce::order', [

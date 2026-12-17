@@ -50,8 +50,9 @@ class OrderDataAccessTest extends AddonTestCase
     public static function controlPanelUrls(): array
     {
         return [
-            'orders' => ['/cp/alt-commerce/orders'],
-            'customers' => ['/cp/alt-commerce/customers'],
+            'order' => ['/cp/alt-commerce/order'],
+            'stock' => ['/cp/alt-commerce/stock/product-1'],
+            'reports' => ['/cp/alt-commerce/reports'],
             'customer lookup' => ['/cp/alt-commerce/customer-lookup'],
             'settings' => ['/cp/alt-commerce/settings'],
             'order item export' => ['/cp/alt-commerce/exports/order-item'],
