@@ -1,9 +1,9 @@
 <script>
 // Replaces the v5 global `publish-form` component, which no longer exists in Statamic 6.
-import { PublishContainer, PublishTabs, Button } from '@statamic/cms/ui';
+import { PublishContainer, PublishTabs, Button, Header } from '@statamic/cms/ui';
 
 export default {
-    components: { PublishContainer, PublishTabs, Button },
+    components: { PublishContainer, PublishTabs, Button, Header },
     props: {
         action: String,
         blueprint: Object,
@@ -50,9 +50,9 @@ export default {
         :errors="errors"
         as-config
     >
-        <div class="flex items-center justify-end mb-4">
+        <Header title="Alt Commerce settings">
             <Button variant="primary" :loading="saving" @click="save">Save</Button>
-        </div>
+        </Header>
         <PublishTabs />
     </PublishContainer>
 </template>

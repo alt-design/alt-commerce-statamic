@@ -1,8 +1,8 @@
 <script>
-import { Button, Input } from '@statamic/cms/ui';
+import { Button, Field, Header, Input } from '@statamic/cms/ui';
 
 export default {
-    components: { Button, Input },
+    components: { Button, Field, Header, Input },
 
     props: {
         exportUrl: { type: String, required: true },
@@ -33,23 +33,19 @@ export default {
 
 <template>
     <div>
-        <header class="mb-6">
-            <h1>{{ __('Reports') }}</h1>
-        </header>
+        <Header :title="__('Reports')" />
 
         <div class="card p-4">
             <h2 class="mb-1 font-medium">{{ __('Order Items CSV Export') }}</h2>
             <p class="mb-4 text-sm text-gray-600">{{ __('One row per item sold on completed orders. Leave the dates empty to export everything.') }}</p>
 
             <div class="flex flex-wrap items-end gap-4">
-                <div>
-                    <label class="mb-1 block text-sm font-medium">{{ __('Date From') }}</label>
+                <Field :label="__('Date From')">
                     <Input type="date" v-model="dateFrom" />
-                </div>
-                <div>
-                    <label class="mb-1 block text-sm font-medium">{{ __('Date To') }}</label>
+                </Field>
+                <Field :label="__('Date To')">
                     <Input type="date" v-model="dateTo" />
-                </div>
+                </Field>
                 <Button variant="primary" @click="download">{{ __('Export CSV') }}</Button>
             </div>
         </div>
