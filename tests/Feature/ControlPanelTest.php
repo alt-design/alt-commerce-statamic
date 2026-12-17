@@ -101,6 +101,23 @@ class ControlPanelTest extends AddonTestCase
             ->value();
     }
 
+    protected function moveStock(EntryContract $order): void
+    {
+        app(StockRepository::class)->adjust('product-1', -2, 'order', $order->id());
+    }
+
+    /**
+     * @param  array<string, mixed>  $config
+     * @return array<int, array<string, mixed>>
+     */
+    protected function widgetOrders(array $config): array
+    {
+        $widget = app(RecentOrders::class);
+        $widget->setConfig($config);
+
+        return $widget->component()->toArray()['props']['orders'];
+    }
+
     public function test_the_menu_groups_the_shop_under_one_heading(): void
     {
         $this->actingWithPermissions([
@@ -198,22 +215,5 @@ class ControlPanelTest extends AddonTestCase
     {
         $this->assertSame('Mark as refunded', UpdateOrderStatusToRefunded::title());
         $this->assertStringContainsString('does not send any money back', app(UpdateOrderStatusToRefunded::class)->warningText());
-    }
-
-    protected function moveStock(EntryContract $order): void
-    {
-        app(StockRepository::class)->adjust('product-1', -2, 'order', $order->id());
-    }
-
-    /**
-     * @param  array<string, mixed>  $config
-     * @return array<int, array<string, mixed>>
-     */
-    protected function widgetOrders(array $config): array
-    {
-        $widget = app(RecentOrders::class);
-        $widget->setConfig($config);
-
-        return $widget->component()->toArray()['props']['orders'];
     }
 }

@@ -1,4 +1,5 @@
 <script setup>
+import { DateFormatter } from '@statamic/cms';
 import { Widget } from '@statamic/cms/ui';
 import OrderStatusBadge from './OrderStatusBadge.vue';
 import Price from './Price.vue';
@@ -16,7 +17,7 @@ defineProps({
             <li v-for="order in orders" :key="order.url" class="recent-order">
                 <div>
                     <a :href="order.url" class="font-medium">{{ order.number }}</a>
-                    <time class="block text-xs text-gray-600 dark:text-gray-400" :datetime="order.date">{{ new Date(order.date).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) }}</time>
+                    <time class="block text-xs text-gray-600 dark:text-gray-400" :datetime="order.date">{{ DateFormatter.format(order.date, { dateStyle: 'short', timeStyle: 'short' }) }}</time>
                 </div>
                 <OrderStatusBadge :value="order.status" />
                 <Price class="recent-order-total" :amount="order.total" :currency="order.currency" />

@@ -1,5 +1,5 @@
 <script>
-import { FieldtypeMixin as Fieldtype } from '@statamic/cms';
+import { DateFormatter, FieldtypeMixin as Fieldtype } from '@statamic/cms';
 import { Input, Select, Button, Field } from '@statamic/cms/ui';
 
 export default {
@@ -46,6 +46,10 @@ export default {
         this.$dirty.remove(this.dirtyKey);
     },
     methods: {
+        formatDate(date) {
+            return DateFormatter.format(date, { dateStyle: 'short', timeStyle: 'short' });
+        },
+
         async apply() {
             if (!this.canApply) return;
             this.saving = true;
@@ -131,7 +135,7 @@ export default {
                         <span class="text-right text-gray-600 dark:text-gray-400">
                             <a v-if="m.order_number" :href="m.order_url" class="underline">Order {{ m.order_number }}</a>
                             <span v-else class="capitalize">{{ m.reason || 'No reason given' }}</span>
-                            <time class="block text-xs" :datetime="m.created_at">{{ new Date(m.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) }}</time>
+                            <time class="block text-xs" :datetime="m.created_at">{{ formatDate(m.created_at) }}</time>
                         </span>
                     </li>
                 </ul>

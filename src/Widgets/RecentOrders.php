@@ -39,7 +39,6 @@ class RecentOrders extends Widget
                 'currency' => $order->get('currency'),
                 'url' => $order->editUrl(),
             ])
-            ->values()
             ->all();
 
         return VueComponent::render('alt-commerce-recent-orders', [
