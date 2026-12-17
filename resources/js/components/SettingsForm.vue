@@ -1,5 +1,4 @@
 <script>
-// Replaces the v5 global `publish-form` component, which no longer exists in Statamic 6.
 import { PublishContainer, PublishTabs, Button, Header } from '@statamic/cms/ui';
 
 export default {

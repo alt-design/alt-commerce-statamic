@@ -427,13 +427,3 @@ export default {
     </PublishContainer>
 
 </template>
-<style scoped>
-td {
-    padding: 0.5rem;
-    font-size: 1.125rem;
-}
-td:last-child {
-    font-weight: 700;
-    padding-left: 2rem;
-}
-</style>
