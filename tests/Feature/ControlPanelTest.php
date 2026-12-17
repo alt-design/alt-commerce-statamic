@@ -211,6 +211,15 @@ class ControlPanelTest extends AddonTestCase
         $this->assertNull(app(RecentOrders::class)->component());
     }
 
+    public function test_the_recent_orders_widget_links_to_the_listing_only_for_a_user_who_can_view_it(): void
+    {
+        $this->actingWithPermissions(['view alt-commerce']);
+        $this->assertNull(app(RecentOrders::class)->component()->toArray()['props']['listingUrl']);
+
+        $this->actingWithPermissions(['view alt-commerce', 'view orders entries']);
+        $this->assertNotNull(app(RecentOrders::class)->component()->toArray()['props']['listingUrl']);
+    }
+
     public function test_marking_an_order_as_refunded_says_no_money_is_sent(): void
     {
         $this->assertSame('Mark as refunded', UpdateOrderStatusToRefunded::title());

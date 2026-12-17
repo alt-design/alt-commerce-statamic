@@ -43,7 +43,7 @@ class RecentOrders extends Widget
 
         return VueComponent::render('alt-commerce-recent-orders', [
             'orders' => $orders,
-            'listingUrl' => $collection->showUrl(),
+            'listingUrl' => User::current()->can('view', $collection) ? $collection->showUrl() : null,
         ]);
     }
 }
