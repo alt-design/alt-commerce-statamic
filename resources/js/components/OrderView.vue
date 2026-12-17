@@ -40,7 +40,7 @@ export default {
             saveUrl: null,
             saveMethod: null,
             gatewayUrls: null,
-            itemActions: null,
+            itemActions: [],
             itemActionUrl: null,
             errors: {},
 
@@ -389,7 +389,7 @@ export default {
         <div>
             <Header :title="isCreating ? 'Create order' : `Edit order ${values.order_number}`">
                 <ItemActions
-                    v-if="itemActions"
+                    v-if="itemActions.length"
                     :url="itemActionUrl"
                     :actions="itemActions"
                     :item="id"

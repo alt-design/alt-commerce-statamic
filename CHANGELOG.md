@@ -22,6 +22,7 @@ All notable changes to this project are documented in this file. The format foll
 - The order screen left the delivery charge unchanged when the items were edited, although the total included it.
 - Creating an order in the control panel went to a page that does not exist when the control panel is not at `/cp`.
 - The report dates and the stock adjustment fields had no name for screen readers.
+- The order screen showed an empty Actions menu on a new order.
 
 ## [0.3.0] - 2026-11-25
 
